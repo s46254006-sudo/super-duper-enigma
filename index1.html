@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paradise Cove Resort</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        line-height: 1.6;
+        background: #f4f7fa;
+    }
+    header {
+        background: url('https://source.unsplash.com/1600x900/?resort,beach') no-repeat center center/cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        background-attachment: fixed;
+        animation: fadeIn 2s ease-in-out;
+    }
+    header h1 {
+        font-size: 50px;
+        background: rgba(0,0,0,0.5);
+        padding: 20px;
+        border-radius: 10px;
+        animation: slideDown 1.5s ease-in-out;
+    }
+    nav {
+        background: #333;
+        padding: 10px 0;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+    nav a:hover {
+        color: #ffcc00;
+    }
+    section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 20px;
+        animation: fadeInUp 1.5s ease-in-out;
+    }
+    h2 {
+        color: #333;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    .rooms img, .gallery img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        transition: transform 0.3s;
+    }
+    .rooms img:hover, .gallery img:hover {
+        transform: scale(1.05);
+    }
+    .rooms, .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    .booking-form {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .booking-form input, .booking-form select, .booking-form button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    .booking-form button {
+        background: #333;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .booking-form button:hover {
+        background: #ffcc00;
+        color: black;
+    }
+    footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+    iframe {
+        width: 100%;
+        height: 300px;
+        border: none;
+        border-radius: 10px;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+    @keyframes slideDown {
+        from {transform: translateY(-50px); opacity: 0;}
+        to {transform: translateY(0); opacity: 1;}
+    }
+    @keyframes fadeInUp {
+        from {transform: translateY(50px); opacity: 0;}
+        to {transform: translateY(0); opacity: 1;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Paradise Cove Resort</h1>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking">Book Now</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>Paradise Cove Resort is a luxurious escape surrounded by pristine beaches and lush greenery. Enjoy breathtaking views, world-class hospitality, and unforgettable experiences.</p>
+</section>
+
+<section id="rooms">
+    <h2>Our Rooms</h2>
+    <div class="rooms">
+        <div>
+            <img src="https://source.unsplash.com/500x300/?hotel-room" alt="Luxury Room">
+            <h3>Luxury Suite</h3>
+            <p>Spacious suite with ocean view, king bed, and private balcony.</p>
+        </div>
+        <div>
+            <img src="https://source.unsplash.com/500x300/?resort-room" alt="Deluxe Room">
+            <h3>Deluxe Room</h3>
+            <p>Modern comfort with premium amenities and garden view.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <img src="https://source.unsplash.com/500x300/?beach" alt="Beach">
+        <img src="https://source.unsplash.com/500x300/?pool" alt="Pool">
+        <img src="https://source.unsplash.com/500x300/?spa" alt="Spa">
+    </div>
+</section>
+
+<section id="booking">
+    <h2>Book Your Stay</h2>
+    <div class="booking-form">
+        <form>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="checkin">Check-in Date</label>
+            <input type="date" id="checkin" required>
+
+            <label for="checkout">Check-out Date</label>
+            <input type="date" id="checkout" required>
+
+            <label for="room">Room Type</label>
+            <select id="room" required>
+                <option value="">Select a room</option>
+                <option value="luxury">Luxury Suite</option>
+                <option value="deluxe">Deluxe Room</option>
+            </select>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: <a href="mailto:bookings@paradisecove.com">bookings@paradisecove.com</a></p>
+    <p>Phone: +91-9876543210</p>
+    <h3>Find Us Here</h3>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086392331358!2d-122.41941568468115!3d37.77492977975971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ2JzMwLjAiTiAxMjLCsDI1JzA3LjkiVw!5e0!3m2!1sen!2sin!4v1672820400000" allowfullscreen></iframe>
+</section>
+
+<footer>
+    &copy; 2025 Paradise Cove Resort | All Rights Reserved
+</footer>
+
+</body>
+</html>
